@@ -1,4 +1,0 @@
-User-agent: *
-Disallow:
-
-Sitemap: https://fineday1.github.io/sitemap.xml

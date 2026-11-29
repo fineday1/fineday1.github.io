@@ -1,0 +1,13 @@
+# Leftovers from the old Jekyll setup
+_site/
+.jekyll-cache/
+.tweet-cache/
+
+# Local drafts and notes
+projects/
+assets/img/projects/
+GEMINI.md
+
+.DS_Store
+.vscode/
+.idea/
