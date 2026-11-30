@@ -4,9 +4,8 @@ _site/
 .tweet-cache/
 
 # Local drafts and notes
-projects/
+projects/*.md
 assets/img/projects/
-GEMINI.md
 
 .DS_Store
 .vscode/
