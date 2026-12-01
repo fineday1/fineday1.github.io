@@ -5,3 +5,57 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SIT Port Mobility Hackathon 2026</title>
 </head>
+
+<body style="max-width: 40em; margin-left: 3em;">
+    <nav><a href="../index.html">← Teodor Fišer</a></nav>
+
+    <h1>SIT Port Mobility Hackathon 2026</h1>
+
+    <h2>Overview</h2>
+    <p>
+      For the 24-hour Mobility Hackathon hosted by SIT Port, our team chose the
+      <i>Drone Detection using Mobile Phones</i> challenge. We built a mobile app
+      that lets users report drone sightings, see a map of all the sightings
+      that updates every few seconds, and inspect the details of each one. The aim was to
+      increase situational awareness in civilian-occupied urban areas during a military operation.
+      We ended up 2nd, which was really nice considering that this was our first
+      hackathon, and we'd never worked as a team like this.
+    </p>
+    <h2>Architecture and Tech Stack</h2>
+    <p>
+      The architecture is best described by following a raw video recording through the system.
+      When the user records a video, the app also records the phone's tilt every 100 ms, the compass
+      heading and the GPS position. This is sent to the main server, which uses ffmpeg to split the recording into
+      a video, an audio track and a still frame. It then calls the audio and video processing
+      services and saves the result.
+    </p>
+    <p>
+      Given the time limit, and since all of us had iPhones, I decided to build the app using
+      React Native and Expo. The Expo Go sandbox then let us debug the app and give the judges
+      a live demo.
+    </p>
+    <p>
+      We used FastAPI for the backend. I developed the main server, and each of my teammates
+      developed one of the services responsible for the audio and video processing.
+    </p>
+    <p>
+      The audio processing service uses a pretrained drone-audio classifier from Hugging Face.
+      If the audio is classified as a drone, it runs a physics-based analysis that estimates
+      the drone's speed and the rotor's RPM, and saves it as a PDF report.
+    </p>
+    <p>
+      The video processing service runs an Ultralytics YOLO model trained for drones on every
+      10th frame. It also uses the telemetry data and the bounding box's size and position to
+      calculate the drone's GPS position.
+    </p>
+    <p>
+      To store the sightings, we used a PostgreSQL database with PostGIS, so each location is saved
+      as a geographic point, and the server returns the sightings to the map as GeoJSON.
+    </p>
+    <p>
+      The map uses simple polling to update itself every 3 seconds.
+    </p>
+
+</body>
+
+</html>
