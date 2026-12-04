@@ -5,3 +5,43 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Second Foundation Quant Hackathon 2026</title>
 </head>
+
+<body style="max-width: 40em; margin-left: 3em;">
+    <nav><a href="../index.html">← Teodor Fišer</a></nav>
+
+    <h1>Second Foundation Quant Hackathon 2026</h1>
+
+    <h2>Overview</h2>
+    <p>
+      The Second Foundation Quant Hackathon was a 12-hour competition in a
+      synthetic power market. Each simulated day, a day-ahead auction set a price
+      for every hour of the next day, based on the weather, demand, plant
+      availability and so on. What actually happened the next day then set the
+      realised price.
+    </p>
+    <p>
+      The goal was to predict how far the day-ahead price would be from the
+      realised price, and to trade that gap. To make it harder, all 21 teams
+      traded in the same market, so other teams' decisions moved the prices too.
+    </p>
+    <p>
+      This hackathon didn't go according to plan before it even began. We were
+      supposed to compete as a team, but two of my teammates got sick and one
+      couldn't make it because of other commitments, so I ended up competing solo.
+    </p>
+    <p>
+      It was partly similar to the <a href="qminers-hackathon.html">Qminers
+      hackathon</a>, but instead of trading a single asset in a limit order book,
+      we traded energy hour by hour.
+    </p>
+    <h2>Bidding Strategy</h2>
+    <p>
+      The initial strategy that actually kept me consistently in the top 3 for
+      the first 4 hours of the hackathon, predicted the spread using ridge regression
+      trained on the historical data we were provided along with other features like
+      residual load.
+    </p>
+
+</body>
+
+</html>
